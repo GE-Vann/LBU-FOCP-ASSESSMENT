@@ -1,6 +1,6 @@
+from logging import warn
 
-
-
+command = "none"
 twoDArray = []
 
 def updateTwoDArray():
@@ -41,10 +41,11 @@ def writeTwoDArray(item,difficulty):
 def testDifficulty(difficulty):
     try:
         i=0
+        print(twoDArray)
+        print(difficulty)
         for item in twoDArray:
 
-            if difficulty == item[0]:
-
+            if difficulty.upper == item[0].upper:
                 return i
             i += 1
 
@@ -55,8 +56,39 @@ def testDifficulty(difficulty):
 
 
 
+updateTwoDArray()
+saveTwoDArray()
+writeTwoDArray("hope","hard")
+
+while command != "EXIT":
+    command = (input("Enter command: ")).upper()
+    if command == "EXIT":
+        print("Saving and exiting...")
+        saveTwoDArray()
+        print("Saved")
 
 
+    elif command == "UPDATE":
+        print("Updating word list...")
+        updateTwoDArray()
+        print("Updated")
+
+
+    elif command == "START":
+        difficulty = input("Please choose a difficulty").upper()
+        test = testDifficulty(difficulty)
+
+        if test != -1:
+            pass
+            print(test)
+        else:
+            print("invalid difficulty")
+            print(test)
+
+    elif command == "SAVE":
+        print("Saving word list...")
+        saveTwoDArray()
+        print("Saved")
 
 updateTwoDArray()
 print(twoDArray)
