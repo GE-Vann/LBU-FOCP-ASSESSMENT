@@ -1,0 +1,18 @@
+GEV hangman
+guess letters to fill in the missing word
+
+TO LAUNCH PROGRAM
+navigate to python project in terminal and run "main.py" to begin
+
+AFTER LAUNCHING
+begin the game with "START"
+for a full list of commands, type "CMDS" or "?"
+
+ADDING WORDS/DIFFICULTIES
+To add new words to an existing difficulty, either use the command "ADD" in program and type in the chosen difficulty, or add additional words directly to the file titled CSV on the line starting with the chosen difficulty separated by a comma.
+To add a new difficulty, use the command ADD and enter the new difficulty, along with the first word for that group.
+To add a new difficulty directly to the CSV file, type the difficulty in the first index on a new line, followed by a comma and the first word of the group
+
+If the CSV file is changed while the program is running, use the command UPDATE to get all new words and difficulties from the file
+
+To see all available difficulties and word list, type the command "LIST"

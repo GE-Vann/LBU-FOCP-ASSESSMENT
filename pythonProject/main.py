@@ -1,5 +1,8 @@
 import random
 
+print("---GEV Hangman 1.18---")
+
+
 command = "none"
 twoDArray = []
 
@@ -53,8 +56,27 @@ def testDifficulty(difficulty):
         return -1
 
 
-def removeTwoDArray():
-    pass
+def removeTwoDArray(word,difficulty):
+    test = testDifficulty(difficulty)
+    if test != -1:
+        if word != difficulty:
+            if word in twoDArray[test]:
+                twoDArray[test].remove(word)
+
+                if len(twoDArray[test]) <= 1:
+                    twoDArray.remove(twoDArray[test])
+                saveTwoDArray()
+            else:
+                print("Word not in difficulty selected")
+
+        else:
+            print("Word cannot be same as difficulty")
+    else:
+        print("Difficulty not found")
+
+
+
+
 
 updateTwoDArray()
 
@@ -119,10 +141,10 @@ while command != "EXIT":
                             lives -= 1
                     else:
                         if randomWord == guessedLetter:
-                            print("You guessed the word")
+                            print("You guessed correctly")
                             solved = True
                         else:
-                            print("You guessed the word wrong, the word was", randomWord)
+                            print("You guessed the word wrong")
                             lives -= 1
 
                     if "_" not in hiddenWord:
@@ -134,8 +156,7 @@ while command != "EXIT":
                         failed = True
 
         else:
-            print("invalid difficulty")
-            print(test)
+            print("Difficulty does not exist")
 
     elif command == "SAVE":
         print("Saving word list...")
@@ -150,7 +171,7 @@ while command != "EXIT":
     elif command == "REMOVE":
         difficulty = input("Please choose a difficulty to remove from: ").lower()
         word = input("Please choose a word to remove: ").lower()
-
+        removeTwoDArray(word, difficulty)
 
 
 
@@ -181,10 +202,8 @@ while command != "EXIT":
         print("EXIT: saves and exits the program")
 
 
-
-
-
-
+    else:
+        print("unrecognized command, type \"CMDS\" or \"?\" to see full list of commands")
 
 
 
