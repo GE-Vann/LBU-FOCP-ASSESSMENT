@@ -35,7 +35,7 @@ def writeTwoDArray(item,difficulty):
         twoDArray[testDifficulty(difficulty)].append(item)
         saveTwoDArray()
 
-
+    saveTwoDArray()
 
 def testDifficulty(difficulty):
     try:
@@ -51,6 +51,10 @@ def testDifficulty(difficulty):
         return -1
     except:
         return -1
+
+
+def removeTwoDArray():
+
 
 updateTwoDArray()
 
@@ -143,7 +147,38 @@ while command != "EXIT":
         word = input("Please choose a word to add: ").lower()
         writeTwoDArray(word, difficulty)
 
+    elif command == "REMOVE":
+        difficulty = input("Please choose a difficulty to remove from: ").lower()
+        word = input("Please choose a word to remove: ").lower()
 
+
+
+
+
+    elif command == "LIST":
+        index = 0
+        for i in twoDArray:
+            print(str(i[0])+": ",end="")
+            for j in range (1, len(twoDArray[index])):
+                print(i[j] ,end="")
+                if j != len(twoDArray[index])-1:
+                    print(", ",end="")
+
+            index += 1
+
+            print("")
+
+    elif command == "CMDS" or command == "?":
+
+        print("Available commands:")
+
+        print("START: begins the game")
+        print("UPDATE: updates the word list to include manual changes to the CSV")
+        print("SAVE: saves the word list to CSV")
+        print("ADD: adds a word/difficulty to the word list")
+        print("REMOVE: removes a word/difficulty from the word list")
+        print("LIST: lists all difficulties and words")
+        print("EXIT: saves and exits the program")
 
 
 
