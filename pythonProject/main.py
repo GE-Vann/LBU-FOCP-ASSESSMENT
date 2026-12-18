@@ -54,7 +54,7 @@ def testDifficulty(difficulty):
 
 
 def removeTwoDArray():
-
+    pass
 
 updateTwoDArray()
 
